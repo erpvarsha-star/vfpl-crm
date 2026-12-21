@@ -77,3 +77,9 @@ The runner starts its own server and Chromium, runs every file in `tests/unit/` 
 ## Privacy
 
 `customers.json` holds customer names, a few contact names and phone numbers. Keep this repo private if you do not want them public.
+
+## Stage B (Dec 2026): shared database
+- The published site signs in against the private Supabase project `vfpl-crm` (tables `crm_rows`, `crm_docs`, `allowed_users`; row-level security).
+- Only e-mails on the team list see data. Owners add people with the **Team** button.
+- First run: an owner signs in and uses **Load data file** to fill the empty database from the consolidated dataset.
+- On localhost (and in tests) the page runs browser-only, as in stage A.

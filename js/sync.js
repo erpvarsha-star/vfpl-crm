@@ -8,14 +8,16 @@
 (function () {
   "use strict";
   var CFG = window.CRM_CONFIG || {};
-  var ON = !!(CFG.url && CFG.key);
+  // Off for tests and local servers (browser-only mode there), on for the published site.
+  var LOCAL_HOST = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1|)$/.test(location.hostname || "");
+  var ON = !!(CFG.url && CFG.key) && !window.CRM_TEST && !LOCAL_HOST;
   var DB_KEY = "varsha-crm-localdb-v1";
   var AUTH_KEY = "varsha-crm-auth-v1", HASH_KEY = "varsha-crm-sync-hash-v1", PULL_KEY = "varsha-crm-sync-pull-v1";
   var DATASET_KEY = "varsha-crm-dataset-v1";
   // Keys that are per-browser (view state, auth, sync bookkeeping, backups) are never synced.
   var LOCAL_ONLY = /^varsha-crm-(view-v1|auth-v1|sync-.*|probe|local-v2.*|legacy-done-v1|backup-.*|c360-sel.*|attention-.*|dataset-v1|.*-corrupt)$/;
   var PAGE = 1000, BATCH = 400;
-  var session = null, me = "", role = "", pushTimer = null, pushing = false, pending = 0, lastErr = "";
+  var session = null, me = "", role = "", pushTimer = null, pushing = false, pending = 0, lastErr = "", dbEmpty = false;
 
   /* ---------- small helpers ---------- */
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -335,7 +337,9 @@
         if (!lsSet(DB_KEY, JSON.stringify(ds.db))) throw new Error("This browser has no room for the data.");
         Object.keys(ds.docs || {}).forEach(function (k) { if (/^varsha-crm-[a-z0-9-]+$/.test(k) && !LOCAL_ONLY.test(k)) lsSet(k, typeof ds.docs[k] === "string" ? ds.docs[k] : JSON.stringify(ds.docs[k])); });
         lsSet(DATASET_KEY, JSON.stringify({ loadedAt: new Date().toISOString(), built: ds.built || "" }));
-        location.reload();
+        if (!ON) { location.reload(); return; }
+        if (stateEl) stateEl.textContent = "Uploading the data file to the database…";
+        return uploadLocal().then(function () { location.reload(); });
       }).catch(function (e) { if (window.App && App.notice) App.notice(e.message, "error"); else alert(e.message); });
     });
     inp.click();
@@ -366,10 +370,8 @@
         // local edits made while offline go up first, then everyone else's changes come down
         var p = jparse(ls(HASH_KEY), null) ? push() : Promise.resolve();
         return p.then(pull).then(function (res) {
-          if (res && res.empty) {
-            var hasLocal = (jparse(ls(DB_KEY), {}).customers || []).length > 0;
-            if (hasLocal && role === "owner") return uploadLocal();
-          }
+          // An empty database is filled by an owner with "Load data file" (never by whatever this browser happens to hold).
+          if (res && res.empty) dbEmpty = true;
           return res;
         });
       });
@@ -391,6 +393,10 @@
     window.addEventListener("online", push);
     setInterval(push, 30000);
     if (role === "owner") addBtn("Team", teamDialog);
+    if (role === "owner" && dbEmpty) {
+      var lb = addBtn("Load data file", loadDatasetFile); lb.className = "crm-sync-btn warn";
+      if (window.App && App.notice) App.notice("The shared database is empty. Press \"Load data file\" at the top and choose varsha-crm-dataset-21DEC2026.json to fill it for everyone.", "warn");
+    }
     addBtn("Sign out", function () {
       push().then(function () {
         if (pending && !confirm(pending + " changes are not saved to the database yet. Sign out anyway?")) return;
