@@ -777,6 +777,26 @@
     grid.appendChild(sec);
   }
 
+  /* ---------- Follow-ups today: one compact line at the top, links to the Follow-ups tab (CrmFollowups) ---------- */
+  function fuStrip(frag) {
+    var m = modFn("CrmFollowups", "counts");
+    if (!m) return;
+    var c = null;
+    try { c = m.counts(); } catch (e) { warn("Dashboard: CrmFollowups.counts failed", e); return; }
+    if (!c) return;
+    function go(bucket, text, cls) {
+      return el("button", { type: "button", class: "chip d-fut-btn" + (cls ? " " + cls : ""), dataset: { fu: bucket || "all" }, text: text,
+        onclick: function () { App.show("followups", bucket ? { bucket: bucket } : {}); } });
+    }
+    frag.appendChild(el("section", { class: "d-fut no-print", id: "dashFollowups", "aria-label": "Follow-ups today" }, [
+      el("button", { type: "button", class: "d-fut-title", dataset: { fu: "all" }, text: "Follow-ups today ›", "aria-label": "Open the Follow-ups tab",
+        onclick: function () { App.show("followups", {}); } }),
+      go("overdue", c.overdue + " overdue", c.overdue ? "d-fut-red" : ""),
+      go("today", c.today + " due today", c.today ? "d-fut-orange" : ""),
+      go("week", c.week + " this week")
+    ]));
+  }
+
   /* ---------- render ---------- */
   function render() {
     if (!root) return;
@@ -807,6 +827,7 @@
       ])
     ]);
     frag.appendChild(head);
+    fuStrip(frag);
     frag.appendChild(el("div", { id: "printHead" }, [
       el("img", { src: "assets/varsha-logo.jpg", alt: "Varsha Forgings", width: "48", height: "48" }),
       el("span", { text: "Varsha Forgings · CRM dashboard · " + fmt.date(today) + " (India time)" })

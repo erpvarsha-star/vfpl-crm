@@ -6,24 +6,25 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Varsha CRM</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/customers.css?v=3">
-<link rel="stylesheet" href="css/leads.css?v=3">
-<link rel="stylesheet" href="css/money.css?v=3">
-<link rel="stylesheet" href="css/rfqs.css?v=3">
-<link rel="stylesheet" href="css/schedule.css?v=3">
-<link rel="stylesheet" href="css/revenue.css?v=3">
-<link rel="stylesheet" href="css/report.css?v=3">
-<link rel="stylesheet" href="css/dashboard.css?v=3">
-<link rel="stylesheet" href="css/export.css?v=3">
-<link rel="stylesheet" href="css/tasks.css?v=3">
-<link rel="stylesheet" href="css/c360.css?v=3">
-<link rel="stylesheet" href="css/records.css?v=3">
-<link rel="stylesheet" href="css/forecast.css?v=3">
-<link rel="stylesheet" href="css/rules.css?v=3">
-<link rel="stylesheet" href="css/sheets.css?v=3">
-<link rel="stylesheet" href="css/search.css?v=3">
-<link rel="stylesheet" href="css/sync.css?v=3">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/customers.css?v=4">
+<link rel="stylesheet" href="css/leads.css?v=4">
+<link rel="stylesheet" href="css/money.css?v=4">
+<link rel="stylesheet" href="css/rfqs.css?v=4">
+<link rel="stylesheet" href="css/schedule.css?v=4">
+<link rel="stylesheet" href="css/revenue.css?v=4">
+<link rel="stylesheet" href="css/report.css?v=4">
+<link rel="stylesheet" href="css/dashboard.css?v=4">
+<link rel="stylesheet" href="css/export.css?v=4">
+<link rel="stylesheet" href="css/tasks.css?v=4">
+<link rel="stylesheet" href="css/c360.css?v=4">
+<link rel="stylesheet" href="css/records.css?v=4">
+<link rel="stylesheet" href="css/forecast.css?v=4">
+<link rel="stylesheet" href="css/rules.css?v=4">
+<link rel="stylesheet" href="css/sheets.css?v=4">
+<link rel="stylesheet" href="css/search.css?v=4">
+<link rel="stylesheet" href="css/sync.css?v=4">
+<link rel="stylesheet" href="css/followups.css?v=4">
 </head>
 <body>
 <div id="app">
@@ -45,6 +46,7 @@
   <div class="tabbar">
     <!-- To add a module: one button here, one section below, one css link, one script tag. Tab order is the order in this list. -->
     <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-followups" aria-controls="panel-followups" aria-selected="false" tabindex="-1">Follow-ups</button>
       <button class="tab" role="tab" id="tab-dash" aria-controls="panel-dash" aria-selected="false" tabindex="-1">Dashboard</button>
       <button class="tab" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1">Customers</button>
       <button class="tab" role="tab" id="tab-leads" aria-controls="panel-leads" aria-selected="false" tabindex="-1">Leads</button>
@@ -73,6 +75,7 @@
       <button class="banner-x" type="button" aria-label="Dismiss message">×</button>
     </div>
 
+    <section id="panel-followups" class="tabpanel" role="tabpanel" aria-labelledby="tab-followups" hidden></section>
     <section id="panel-dash" class="tabpanel" role="tabpanel" aria-labelledby="tab-dash" hidden></section>
     <section id="panel-list" class="tabpanel" role="tabpanel" aria-labelledby="tab-list" hidden></section>
     <section id="panel-leads" class="tabpanel" role="tabpanel" aria-labelledby="tab-leads" hidden></section>
@@ -89,29 +92,30 @@
 </div>
 <div id="live" class="sr-only" aria-live="polite"></div>
 
-<script src="js/config.js?v=3" defer></script>
-<script src="js/store.js?v=3" defer></script>
-<script src="js/csv.js?v=3" defer></script>
-<script src="js/ui.js?v=3" defer></script>
-<script src="js/importer.js?v=3" defer></script>
-<script src="js/app.js?v=3" defer></script>
-<script src="js/customers.js?v=3" defer></script>
-<script src="js/leads.js?v=3" defer></script>
-<script src="js/money.js?v=3" defer></script>
-<script src="js/rfqs.js?v=3" defer></script>
-<script src="js/schedule.js?v=3" defer></script>
-<script src="js/revenue.js?v=3" defer></script>
-<script src="js/report.js?v=3" defer></script>
-<script src="js/dashboard.js?v=3" defer></script>
-<script src="js/export.js?v=3" defer></script>
-<script src="js/tasks.js?v=3" defer></script>
-<script src="js/c360.js?v=3" defer></script>
-<script src="js/records.js?v=3" defer></script>
-<script src="js/forecast.js?v=3" defer></script>
-<script src="js/rules.js?v=3" defer></script>
-<script src="js/sheets.js?v=3" defer></script>
-<script src="js/search.js?v=3" defer></script>
-<script src="js/sync.js?v=3" defer></script>
-<script src="js/boot.js?v=3" defer></script>
+<script src="js/config.js?v=4" defer></script>
+<script src="js/store.js?v=4" defer></script>
+<script src="js/csv.js?v=4" defer></script>
+<script src="js/ui.js?v=4" defer></script>
+<script src="js/importer.js?v=4" defer></script>
+<script src="js/app.js?v=4" defer></script>
+<script src="js/customers.js?v=4" defer></script>
+<script src="js/leads.js?v=4" defer></script>
+<script src="js/money.js?v=4" defer></script>
+<script src="js/rfqs.js?v=4" defer></script>
+<script src="js/schedule.js?v=4" defer></script>
+<script src="js/revenue.js?v=4" defer></script>
+<script src="js/report.js?v=4" defer></script>
+<script src="js/dashboard.js?v=4" defer></script>
+<script src="js/export.js?v=4" defer></script>
+<script src="js/tasks.js?v=4" defer></script>
+<script src="js/c360.js?v=4" defer></script>
+<script src="js/records.js?v=4" defer></script>
+<script src="js/followups.js?v=4" defer></script>
+<script src="js/forecast.js?v=4" defer></script>
+<script src="js/rules.js?v=4" defer></script>
+<script src="js/sheets.js?v=4" defer></script>
+<script src="js/search.js?v=4" defer></script>
+<script src="js/sync.js?v=4" defer></script>
+<script src="js/boot.js?v=4" defer></script>
 </body>
 </html>

@@ -165,3 +165,10 @@
   #panel-dash .hbar { padding: 0 !important; }
   #panel-dash .d-link { text-decoration: none; }
 }
+
+/* ---------- Follow-ups today (compact line above the cards) ---------- */
+#panel-dash .d-fut { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -6px 0 14px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; }
+#panel-dash .d-fut-title { font: inherit; font-weight: 800; color: var(--navy); background: none; border: 0; padding: 4px 2px; margin-right: 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#panel-dash .d-fut .d-fut-btn { padding: 4px 10px; min-height: 32px; font-size: .85rem; }
+#panel-dash .d-fut .d-fut-red { border-color: var(--risk); color: var(--risk); font-weight: 800; }
+#panel-dash .d-fut .d-fut-orange { border-color: var(--warn); color: var(--warn); font-weight: 800; }

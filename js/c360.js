@@ -167,6 +167,8 @@
     if (lo) k.appendChild(el("p", "c3-note", "Order data through " + fmtDate(lo) + ". Later orders may not be loaded yet."));
     wrap.appendChild(k);
 
+    viewRecords(wrap, c);
+
     var sc = score(c.id), hs = card("Health score");
     hs.id = "c3Health";
     var row = el("div", "c3-score"), num = el("span", "c3-num", String(sc.score)); num.id = "c3Score";
@@ -196,6 +198,101 @@
     });
     if (!items.length) ol.appendChild(el("li", "c3-note", "Nothing logged yet."));
     tl.appendChild(ol); wrap.appendChild(tl);
+  }
+
+  /* ---------- Records, terms and owner (added Dec 2026) ---------- */
+  var EMAIL_OK = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]+$/;
+  function telOf(p) {
+    var s = String(p || "").trim();
+    if (!s || !/^[0-9+()\-\s.\/]*$/.test(s)) return "";
+    var d = s.replace(/[^\d+]/g, "");
+    if (d.replace(/\D/g, "").length < 6 || d.indexOf("+") > 0) return "";
+    return "tel:" + d;
+  }
+  function gmailOf(u) {
+    var s = String(u || "").trim();
+    if (!/^https:\/\//i.test(s) || /\s/.test(s)) return "";
+    try { var x = new URL(s); return x.protocol === "https:" && x.hostname === "mail.google.com" && !x.username && !x.password ? x.href : ""; } catch (e) { return ""; }
+  }
+  function link(href, text, label) { var a = el("a", "", text); a.href = href; if (label) a.setAttribute("aria-label", label); if (/^https:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } return a; }
+  function dayOf(v) { var s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; }
+  function priceText(n, cur) {
+    if (n == null || n === "" || isNaN(Number(n))) return "";
+    if (safe(function () { return App.hideAmounts(); }, false)) return (cur || "") + " •••";
+    return (cur ? cur + " " : "") + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  }
+  function termsOf(id) {
+    var d = safe(function () { return Store.doc("customer_terms").get(); }, null);
+    return d && d.byId && typeof d.byId === "object" && d.byId[id] ? { t: d.byId[id], asOf: d.asOf || "" } : null;
+  }
+  function ownerOf(id) {
+    var d = safe(function () { return Store.doc("followup").get(); }, null);
+    return d && d.owners && typeof d.owners[id] === "string" ? d.owners[id] : "";
+  }
+  function line(parts) { var li = el("li"); parts.forEach(function (p) { if (p == null || p === "") return; if (li.childNodes.length) li.appendChild(document.createTextNode(" · ")); li.appendChild(p.nodeType ? p : document.createTextNode(String(p))); }); return li; }
+
+  function viewRecords(wrap, c) {
+    var s = card("Records, terms and owner"); s.id = "c3Records";
+    // owner and payment terms
+    var info = el("ul", "c3-meta c3-terms"); info.id = "c3Terms";
+    var ow = ownerOf(c.id);
+    info.appendChild(el("li", "", "Owner: " + (ow || "Unassigned")));
+    var tr = termsOf(c.id);
+    if (tr) {
+      var t = tr.t;
+      info.appendChild(el("li", "", "Payment terms: " + (t.termsDays != null && t.termsDays !== "" ? t.termsDays + " days" : "not on record")));
+      var ar = el("li", "", "Accounts contact: " + (t.arContact || "not on record"));
+      if (t.arEmail && EMAIL_OK.test(t.arEmail)) { ar.appendChild(document.createTextNode(" · ")); ar.appendChild(link("mailto:" + t.arEmail, t.arEmail, "Email " + t.arEmail)); }
+      var at = telOf(t.arPhone);
+      if (at) { ar.appendChild(document.createTextNode(" · ")); ar.appendChild(link(at, t.arPhone, "Call " + t.arPhone)); }
+      info.appendChild(ar);
+      if (tr.asOf) info.appendChild(el("li", "c3-note", "Terms as of " + fmtDate(tr.asOf)));
+    } else info.appendChild(el("li", "", "Payment terms: not loaded"));
+    s.appendChild(info);
+
+    var R = window.CrmRecords;
+    var rec = R && R.forCustomer ? safe(function () { return R.forCustomer(c.id); }, null) : null;
+    if (!rec) { s.appendChild(el("p", "c3-note", "Records are not available yet.")); wrap.appendChild(s); return; }
+    var SUBS = [["quotes", "Quotes"], ["enquiries", "Enquiries"], ["contacts", "Contacts"], ["mail", "Mail"], ["parts", "Parts"]];
+    var counts = el("div", "c3-rcounts"); counts.id = "c3RecCounts";
+    SUBS.forEach(function (x) {
+      var n = (rec[x[0]] || []).length, b = el("button", "c3-rcount");
+      b.type = "button"; b.dataset.sub = x[0]; b.dataset.n = String(n);
+      b.appendChild(el("b", "", String(n))); b.appendChild(el("span", "", x[1]));
+      b.setAttribute("aria-label", n + " " + x[1].toLowerCase() + ": open in Records");
+      b.addEventListener("click", function () { if (R.open) R.open(x[0], { customerId: c.id }); });
+      counts.appendChild(b);
+    });
+    s.appendChild(counts);
+
+    function block(key, title, rows, fn) {
+      if (!rows.length) return;
+      s.appendChild(el("h4", "c3-rh", title + " (latest " + Math.min(5, rows.length) + " of " + rows.length + ")"));
+      var ul = el("ul", "c3-rlist"); ul.dataset.sub = key;
+      rows.slice(0, 5).forEach(function (r) { ul.appendChild(fn(r)); });
+      s.appendChild(ul);
+    }
+    block("quotes", "Quotes", rec.quotes || [], function (r) {
+      var o = String(r.outcome || "").toLowerCase();
+      return line([dayOf(r.quote_date) ? fmtDate(dayOf(r.quote_date)) : "No date", r.quote_no || "", [r.part_no, r.part_name].filter(Boolean).join(" "), priceText(r.price, r.currency), o === "won" ? "Won" : o === "lost" ? "Lost" : "Open"]);
+    });
+    block("enquiries", "Enquiries", rec.enquiries || [], function (r) {
+      return line([dayOf(r.received) ? fmtDate(dayOf(r.received)) : "No date", r.rfq_no || "", [r.part_no, r.part_name].filter(Boolean).join(" "), r.outcome ? String(r.outcome) : ""]);
+    });
+    block("contacts", "Contacts", rec.contacts || [], function (r) {
+      var em = r.email && EMAIL_OK.test(r.email) ? link("mailto:" + r.email, r.email, "Email " + (r.name || r.email)) : (r.email || "");
+      var ph = telOf(r.phone) ? link(telOf(r.phone), r.phone, "Call " + (r.name || "") + " on " + r.phone) : (r.phone || "");
+      return line([r.name || "", r.role || "", em, ph]);
+    });
+    block("mail", "Mail", rec.mail || [], function (r) {
+      var g = gmailOf(r.link), subj = r.subject || "(no subject)";
+      return line([dayOf(r.date) ? fmtDate(dayOf(r.date)) : "No date", g ? link(g, subj, "Open in Gmail: " + subj) : subj, r.type || ""]);
+    });
+    block("parts", "Parts", rec.parts || [], function (r) {
+      return line([r.part_no || "", r.part_name || "", r.material || "", priceText(r.approved_price, r.currency), r.status || ""]);
+    });
+    if (!SUBS.some(function (x) { return (rec[x[0]] || []).length; })) s.appendChild(el("p", "c3-note", "No quotes, enquiries, contacts, mail or parts on record for this customer."));
+    wrap.appendChild(s);
   }
 
   function render() {

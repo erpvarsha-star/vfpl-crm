@@ -34,3 +34,13 @@
 #panel-c360 .c3-tl .c3-when { color: var(--muted, #5a6678); font-size: .85rem; }
 #panel-c360 .c3-err { color: var(--red, #b3261e); margin: 0; }
 #panel-c360 .c3-note { color: var(--muted, #5a6678); font-size: .85rem; margin: 6px 0 0; }
+/* Records, terms and owner section */
+#panel-c360 .c3-terms { margin-bottom: 8px; }
+#panel-c360 .c3-rcounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 8px 0; }
+#panel-c360 .c3-rcount { display: flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 6px 8px; font: inherit; text-align: left; background: var(--card, #fff); color: inherit; border: 1px solid var(--line, #dfe5ee); border-radius: 8px; cursor: pointer; }
+#panel-c360 .c3-rcount b { font-size: 1.1rem; color: var(--navy, #14284b); }
+#panel-c360 .c3-rcount span { font-size: .8rem; color: var(--muted, #5a6678); }
+#panel-c360 .c3-rh { margin: 10px 0 4px; font-size: .9rem; color: var(--navy, #14284b); }
+#panel-c360 .c3-rlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
+#panel-c360 .c3-rlist li { border-bottom: 1px dashed var(--line, #dfe5ee); padding: 3px 0; overflow-wrap: anywhere; }
+#panel-c360 .c3-rlist a, #panel-c360 .c3-terms a { color: var(--navy, #14284b); font-weight: 600; }

@@ -132,6 +132,7 @@ module.exports = async (t) => {
   const open = async (cfg, viewport) => {
     const { page } = await t.fresh({ init: installFakes, initArg: cfg, viewport });
     await t.open(page);
+    await t.tab(page, 'dash');   // the first visit opens Follow-ups
     await page.waitForSelector('#panel-dash .tiles');
     return page;
   };
@@ -699,6 +700,7 @@ module.exports = async (t) => {
   const real = async (viewport) => {
     const { page: rp } = await t.fresh({ viewport });
     await t.open(rp);
+    await t.tab(rp, 'dash');   // the first visit opens Follow-ups
     await rp.waitForSelector('#panel-dash .tiles');
     return rp;
   };

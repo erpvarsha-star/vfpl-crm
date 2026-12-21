@@ -4,10 +4,10 @@ module.exports = async (t) => {
   const { page } = await t.fresh();
   await t.open(page);
 
-  check('first visit opens the Dashboard tab',
-    (await page.getAttribute('#tab-dash', 'aria-selected')) === 'true' && await page.locator('#panel-dash').isVisible() && await page.locator('#panel-list').isHidden());
+  check('first visit opens the Follow-ups tab',
+    (await page.getAttribute('#tab-followups', 'aria-selected')) === 'true' && await page.locator('#panel-followups').isVisible() && await page.locator('#panel-dash').isHidden() && await page.locator('#panel-list').isHidden());
   const labels = await page.locator('nav.tabs[role=tablist] [role=tab]').allInnerTexts();
-  check('tab order is Dashboard, Customers, Leads, RFQs, Schedule, Today, Accounts, Records, Forecast, Automation, Sync, Export', labels.join(', ') === 'Dashboard, Customers, Leads, RFQs, Schedule, Today, Accounts, Records, Forecast, Automation, Sync, Export', labels.join(', '));
+  check('tab order is Follow-ups, Dashboard, Customers, Leads, RFQs, Schedule, Today, Accounts, Records, Forecast, Automation, Sync, Export', labels.join(', ') === 'Follow-ups, Dashboard, Customers, Leads, RFQs, Schedule, Today, Accounts, Records, Forecast, Automation, Sync, Export', labels.join(', '));
 
   await t.tab(page, 'list');
   await t.reload(page);
@@ -24,7 +24,7 @@ module.exports = async (t) => {
   const afterHome = await page.evaluate(() => document.querySelector('[role=tab][aria-selected=true]').id);
   await page.keyboard.press('ArrowLeft');
   const wrapBack = await page.evaluate(() => document.querySelector('[role=tab][aria-selected=true]').id);
-  check('arrow keys move between tabs', afterRight.sel === 'tab-list' && afterRight.focus === 'tab-list' && afterEnd === 'tab-export' && wrapped === 'tab-dash' && afterHome === 'tab-dash' && wrapBack === 'tab-export',
+  check('arrow keys move between tabs', afterRight.sel === 'tab-list' && afterRight.focus === 'tab-list' && afterEnd === 'tab-export' && wrapped === 'tab-followups' && afterHome === 'tab-followups' && wrapBack === 'tab-export',
     JSON.stringify({ afterRight, afterEnd, wrapped, afterHome, wrapBack }));
   check('only the selected tab is in the tab order (roving tabindex)', (await page.locator('[role=tab][tabindex="0"]').count()) === 1);
 
@@ -46,7 +46,7 @@ module.exports = async (t) => {
   // every stub mounts
   const before = t.errors.length;
   let content = true;
-  for (const id of ['dash', 'list', 'leads', 'rfqs', 'schedule', 'export']) {
+  for (const id of ['followups', 'dash', 'list', 'leads', 'rfqs', 'schedule', 'export']) {
     await t.tab(page, id);
     if (!(await page.locator('#panel-' + id).innerText()).trim()) content = false;
   }
@@ -68,7 +68,7 @@ module.exports = async (t) => {
   // 375px
   const phone = await t.fresh({ viewport: { width: 375, height: 760 } });
   await t.open(phone.page);
-  for (const id of ['dash', 'list', 'leads', 'rfqs', 'schedule', 'export']) {
+  for (const id of ['followups', 'dash', 'list', 'leads', 'rfqs', 'schedule', 'export']) {
     await t.tab(phone.page, id);
   }
   const m = await phone.page.evaluate(() => {

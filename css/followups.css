@@ -1,0 +1,65 @@
+/* Follow-ups tab. Every rule is scoped by #panel-followups. Colours are the :root tokens; red/orange only for follow-up meaning. */
+#panel-followups { min-width: 0; }
+#panel-followups .fu-wrap { display: grid; gap: 14px; min-width: 0; }
+#panel-followups .fu-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+#panel-followups .fu-head h2 { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin: 0; }
+#panel-followups .fu-asof { color: var(--ink-dim); font-size: .85rem; margin: 0; }
+
+/* counters */
+#panel-followups .fu-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#panel-followups .fu-counter { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; font: inherit; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--line); border-top: 4px solid var(--navy-3); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+#panel-followups .fu-counter[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+#panel-followups .fu-counter.fu-red { border-top-color: var(--risk); }
+#panel-followups .fu-counter.fu-red .fu-c-num, #panel-followups .fu-counter.fu-red .fu-c-words { color: var(--risk); }
+#panel-followups .fu-counter.fu-orange { border-top-color: var(--warn); }
+#panel-followups .fu-counter.fu-orange .fu-c-num, #panel-followups .fu-counter.fu-orange .fu-c-words { color: var(--warn); }
+#panel-followups .fu-c-label { font-size: .8rem; font-weight: 700; color: var(--ink-dim); }
+#panel-followups .fu-c-num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: var(--navy); }
+#panel-followups .fu-c-amt { font-weight: 700; color: var(--risk); }
+#panel-followups .fu-c-words { font-size: .8rem; color: var(--ink-dim); overflow-wrap: anywhere; }
+
+/* filters */
+#panel-followups .fu-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+#panel-followups .fu-f { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 700; color: var(--ink-dim); min-width: 0; }
+#panel-followups .fu-f select, #panel-followups .fu-f input, #panel-followups .fu-f textarea {
+  font: inherit; font-weight: 400; color: var(--ink); min-height: 40px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; max-width: 100%; box-sizing: border-box; }
+#panel-followups .fu-q { flex: 1 1 220px; }
+#panel-followups .fu-q input { width: 100%; }
+
+/* list */
+#panel-followups .fu-count { margin: 0 0 6px; font-size: .85rem; color: var(--ink-dim); }
+#panel-followups .fu-empty { color: var(--ink-dim); padding: 8px 0; }
+#panel-followups .fu-h { font-size: .85rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-dim); margin: 16px 0 4px; }
+#panel-followups .fu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#panel-followups .fu-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+#panel-followups .fu-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#panel-followups .fu-name { font: inherit; font-weight: 800; color: var(--navy); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-width: 0; overflow-wrap: anywhere; }
+#panel-followups .fu-chip { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--navy-3); color: var(--navy-2); }
+#panel-followups .fu-detail { font-size: .85rem; color: var(--ink-dim); }
+#panel-followups .fu-due { font-size: .95rem; font-weight: 700; color: var(--ink); }
+#panel-followups .fu-due.fu-sugg { color: var(--ink-dim); font-style: italic; font-weight: 600; }
+#panel-followups .fu-over, #panel-followups .fu-due.fu-over { color: var(--risk); font-weight: 800; }
+#panel-followups .fu-due.fu-today { color: var(--warn); font-weight: 800; }
+#panel-followups .fu-meta, #panel-followups .fu-contact { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; }
+#panel-followups .fu-tel { color: var(--navy); font-weight: 700; }
+#panel-followups .fu-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+#panel-followups .fu-ownerwrap { display: flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--ink-dim); }
+#panel-followups .fu-owner { font: inherit; font-weight: 400; min-height: 36px; padding: 4px 6px; border: 1.5px solid var(--line); border-radius: 8px; max-width: 160px; }
+#panel-followups .fu-primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+/* inline forms */
+#panel-followups .fu-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; padding: 8px; margin-top: 4px; border-radius: 8px; background: var(--paper); }
+#panel-followups .fu-grow { flex: 1 1 180px; }
+#panel-followups .fu-grow input { width: 100%; }
+#panel-followups .fu-form-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+#panel-followups .fu-err { color: var(--risk); font-weight: 700; margin: 0; flex-basis: 100%; }
+
+/* rules */
+#panel-followups .fu-rules { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+#panel-followups .fu-rules summary { font-weight: 800; color: var(--navy); cursor: pointer; min-height: 32px; }
+#panel-followups .fu-rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 8px 0; }
+#panel-followups .fu-rules textarea { width: 100%; }
+#panel-followups .fu-note { font-size: .85rem; color: var(--ink-dim); margin: 6px 0; }
+#panel-followups button:focus-visible, #panel-followups a:focus-visible, #panel-followups summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+#panel-followups #fuMore { margin-top: 10px; }
