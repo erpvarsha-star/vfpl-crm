@@ -1,0 +1,69 @@
+/* Records tab (quotes, enquiry history, contacts, mail, parts). Every rule is scoped to #panel-records or the Records dialogs.
+   Colours are tokens from base.css; green and red are used only for won and lost, always with the word. */
+#panel-records .rec-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+#panel-records .rec-tools2 { gap: 10px; }
+#panel-records .rec-q { flex: 1 1 260px; max-width: 420px; font: inherit; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+#panel-records .rec-q:focus { outline: 3px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+#panel-records .rec-tools2 #recAdd { margin-left: auto; }
+#panel-records .rec-filters { gap: 10px 12px; align-items: end; }
+#panel-records .rec-f { flex: 0 1 200px; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-dim); }
+#panel-records .rec-f select { padding: 7px 9px; font-size: .9rem; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--ink); }
+#panel-records .rec-years { gap: 6px 8px; }
+#panel-records .rec-year { font-size: .85rem; padding: 6px 12px; }
+#panel-records .rec-yr-sub { font-size: .75rem; font-weight: 600; color: var(--ink-dim); }
+#panel-records .rec-year[aria-pressed="true"] .rec-yr-sub { color: inherit; }
+#panel-records .chip:focus-visible, #panel-records .rec-link:focus-visible, #panel-records a:focus-visible, #panel-records select:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+#panel-records .rec-filtered { justify-content: space-between; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: .9rem; }
+#panel-records .rec-filtered-text { overflow-wrap: anywhere; min-width: 0; flex: 1 1 200px; }
+#panel-records .rec-morebox { display: flex; justify-content: center; margin: 12px 0 4px; }
+#panel-records #recEmpty { display: grid; justify-items: center; gap: 12px; padding: 32px 16px; text-align: center; color: var(--ink-dim); background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+#panel-records .foot { font-size: .85rem; color: var(--ink-dim); margin-top: 10px; }
+
+/* ---------- table ---------- */
+#recTable { width: 100%; border-collapse: collapse; }
+#recTable th, #recTable td { text-align: left; padding: 9px 10px; vertical-align: top; font-size: .92rem; }
+#recTable thead th { background: var(--navy); color: #fff; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; white-space: nowrap; }
+#recTable tbody tr + tr td { border-top: 1px solid var(--line); }
+#recTable td { overflow-wrap: anywhere; }
+#recTable td.name { font-weight: 700; color: var(--navy); }
+#recTable td.dt { white-space: nowrap; }
+#recTable td.num { white-space: nowrap; text-align: right; }
+#recTable td.act { white-space: nowrap; text-align: right; }
+#recTable .rec-sub { display: block; font-size: .8rem; font-weight: 500; color: var(--ink-dim); }
+#recTable .rec-amt { font-weight: 700; color: var(--navy); }
+#recTable .rec-link { all: unset; cursor: pointer; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+#recTable .rec-link:hover { color: var(--orange); }
+#recTable .rec-lead { font-weight: 600; }
+#recTable .rec-nic { color: var(--ink-dim); font-style: italic; }
+#recTable .rec-nic-t { font-size: .75rem; }
+#recTable a.rec-mail, #recTable a.rec-tel { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+#recTable a.rec-open { display: inline-block; text-decoration: none; }
+#recTable .rec-outcell { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#recTable .rec-out { font-size: .8rem; font-weight: 800; color: var(--ink-dim); }
+#recTable .rec-out.ok { color: var(--ok); }
+#recTable .rec-out.risk { color: var(--risk); }
+#recTable select.rec-out-sel { width: auto; padding: 5px 8px; font-size: .85rem; border-radius: 8px; }
+
+/* ---------- phone: the table becomes cards ---------- */
+@media (max-width: 860px) {
+  #panel-records .rec-q { max-width: none; flex-basis: 100%; }
+  #panel-records .rec-tools2 #recAdd { margin-left: 0; width: 100%; }
+  #panel-records .rec-f { flex: 1 1 100%; }
+  #recTable thead { display: none; }
+  #recTable, #recTable tbody, #recTable tr, #recTable td { display: block; width: 100%; }
+  #recTable tbody tr { padding: 12px 14px; }
+  #recTable tbody tr + tr { border-top: 1px solid var(--line); }
+  #recTable tbody tr td, #recTable tbody tr + tr td { border-top: 0; }
+  #recTable td { padding: 3px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; text-align: right; }
+  #recTable td::before { content: attr(data-label); color: var(--ink-dim); font-size: .8rem; font-weight: 600; flex: none; text-align: left; }
+  #recTable td > * { min-width: 0; }
+  #recTable td.num, #recTable td.dt { white-space: normal; }
+  #recTable td.name { display: block; text-align: left; font-size: 1.02rem; padding-bottom: 6px; }
+  #recTable td.name::before { content: none; }
+  #recTable td.act { justify-content: flex-end; }
+  #recTable td.act::before { content: none; }
+  #recTable .rec-outcell { justify-content: flex-end; }
+}
+
+/* ---------- dialogs ---------- */
+dialog#recQuoteDlg, dialog#recContactDlg { width: min(560px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow-y: auto; }
